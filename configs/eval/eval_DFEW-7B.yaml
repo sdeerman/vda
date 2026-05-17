@@ -1,0 +1,8 @@
+model:
+  mm_vision_tower: "google/siglip-so400m-patch14-384"
+  mm_audio_tower: "openai/whisper-large-v3"
+  model_size: "7B"
+
+data:
+  label_path: "outputs/dataset_cache/DFEW/labels.txt"
+  video_dataset_name: "DFEW"

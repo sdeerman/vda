@@ -1,0 +1,100 @@
+# Overclaim Keywords Configuration
+# Used for Visual Overclaim Rate (VOR) calculation
+
+# English keywords that indicate strong visual claims
+english:
+  strong_visual:
+    - "clearly see"
+    - "clearly shows"
+    - "obvious smile"
+    - "obvious"
+    - "wide eyes"
+    - "facial expression clearly"
+    - "the person smiles"
+    - "the mouth"
+    - "the eyes"
+    - "brows"
+    - "visible facial expression"
+    - "clearly visible"
+    - "can clearly see"
+    - "distinct"
+    - "evident"
+    - "plain to see"
+    - "clear facial"
+    - "obvious facial"
+
+  visual_body_parts:
+    - "smile"
+    - "smiling"
+    - "frown"
+    - "frowning"
+    - "grin"
+    - "grinning"
+    - "eyes widened"
+    - "brows furrowed"
+    - "mouth open"
+    - "lips curled"
+
+  visual_certainty:
+    - "clearly"
+    - "obviously"
+    - "evidently"
+    - "distinctly"
+    - "plainly"
+    - "undoubtedly"
+    - "certainly"
+
+# Chinese keywords that indicate strong visual claims
+chinese:
+  strong_visual:
+    - "清楚地看到"
+    - "明显表现出"
+    - "明显"
+    - "嘴角"
+    - "眼睛"
+    - "眉头"
+    - "面部表情清晰"
+    - "清晰可见"
+    - "可以清楚地"
+    - "显而易见"
+    - "明显的面部"
+
+  visual_body_parts:
+    - "微笑"
+    - "皱眉"
+    - "咧嘴"
+    - "瞪眼"
+    - "张嘴"
+
+  visual_certainty:
+    - "显然"
+    - "明显"
+    - "清楚地"
+    - "无疑"
+    - "确定"
+
+# Context exceptions (phrases that negate overclaim)
+exceptions:
+  english:
+    - "cannot see"
+    - "not clear"
+    - "unclear"
+    - "difficult to see"
+    - "hard to make out"
+    - "not visible"
+    - "cannot observe"
+
+  chinese:
+    - "看不清"
+    - "不明显"
+    - "难以观察"
+    - "无法看到"
+    - "不清楚"
+
+# Threshold for overclaim detection
+threshold:
+  # Minimum keyword count to trigger overclaim
+  min_keyword_count: 1
+
+  # Consider context window size (characters before/after keyword)
+  context_window: 20

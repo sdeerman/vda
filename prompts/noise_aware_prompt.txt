@@ -1,0 +1,17 @@
+The visual modality has been automatically inspected before emotion reasoning.
+
+Vision noise type: {vision_noise_type}
+Vision reliability: {vision_reliability}
+Vision reliability score: {vision_reliability_score}
+Inspection evidence:
+{vision_evidence}
+
+Instruction:
+- If visual reliability is high, you may use visible facial evidence normally.
+- If visual reliability is medium, use visual evidence cautiously and avoid overly specific claims.
+- If visual reliability is low, do not overclaim detailed facial expressions. Rely more on audio and text cues when available.
+- The final answer should still be based on all available modalities.
+
+As an emotional recognition expert; throughout the video, which emotion conveyed by the characters is the most obvious to you?
+
+Output the reasoning process in <think> </think> and final emotion in <answer> </answer> tags.

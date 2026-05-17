@@ -1,0 +1,83 @@
+# Visual Noise Probe Configuration
+
+# Reliability thresholds
+reliability:
+  # Score >= high_threshold -> high reliability
+  high_threshold: 0.65
+  # Score <= low_threshold -> low reliability
+  low_threshold: 0.35
+  # Between low and high -> medium reliability
+
+# Face detector configuration
+face_detector:
+  # Options: insightface, haar, opencv_dnn, mediapipe
+  backend: haar
+
+  # InsightFace specific settings
+  insightface:
+    model_name: buffalo_l
+    ctx_id: -1  # -1 for CPU
+
+  # Haar cascade specific settings
+  haar:
+    scale_factor: 1.1
+    min_neighbors: 4
+    cascade_path: null  # null to use default
+
+# Blur score thresholds
+blur:
+  # Laplacian variance thresholds
+  high_threshold: 100.0  # Above this = sharp
+  low_threshold: 20.0    # Below this = blurry
+
+# Brightness score thresholds
+brightness:
+  # Mean pixel intensity (0-255)
+  high_threshold: 200.0  # Above this = overexposed
+  low_threshold: 55.0    # Below this = underexposed
+  target_range: [80, 180]  # Ideal range
+
+# Compression/detection thresholds
+compression:
+  # Edge density threshold (0-1)
+  edge_density_low: 0.05
+  # Resolution threshold (minimum width)
+  min_width: 240
+
+# Occlusion detection thresholds
+occlusion:
+  # Landmark visibility ratio
+  landmark_visibility_low: 0.3
+  # Face region coverage
+  face_coverage_low: 0.5
+
+# VDA integration settings
+vda:
+  # Number of frames to sample
+  num_frames: 16
+  # Skip frames (for faster processing)
+  frame_skip: 4
+
+reliability_weights:
+  blur: 0.30
+  brightness: 0.15
+  detail: 0.20
+  face: 0.25
+  occlusion: 0.10
+
+oracle:
+  reliability_by_severity:
+    clean: high
+    low: medium
+    medium: medium
+    high: low
+  score_by_severity:
+    clean: 0.95
+    low: 0.70
+    medium: 0.45
+    high: 0.20
+
+# Output format
+output:
+  include_key_frames: false
+  include_debug_info: false

@@ -1,0 +1,89 @@
+# Noise Augmentation Configuration
+
+noise_types:
+  clean:
+    enabled: true
+    description: "No noise applied"
+
+  gaussian_blur:
+    enabled: true
+    description: "Gaussian blur for defocus effect"
+
+    # Severity levels with kernel size
+    severity:
+      low:
+        kernel_size: 3
+        sigma: 1.0
+      medium:
+        kernel_size: 5
+        sigma: 2.0
+      high:
+        kernel_size: 7
+        sigma: 3.0
+
+  motion_blur:
+    enabled: true
+    description: "Motion blur effect"
+
+    severity:
+      low:
+        kernel_size: 5
+        angle: 0
+      medium:
+        kernel_size: 9
+        angle: 0
+      high:
+        kernel_size: 15
+        angle: 0
+
+  jpeg_compression:
+    enabled: true
+    description: "JPEG compression artifacts"
+
+    severity:
+      low:
+        quality: 75
+      medium:
+        quality: 50
+      high:
+        quality: 25
+
+  downsample_upsample:
+    enabled: true
+    description: "Downsample then upsample for detail loss"
+
+    severity:
+      low:
+        scale_factor: 0.5
+      medium:
+        scale_factor: 0.25
+      high:
+        scale_factor: 0.125
+
+  synthetic_occlusion:
+    enabled: true
+    description: "Random black box occlusion"
+
+    severity:
+      low:
+        num_boxes: 1
+        box_size_ratio: 0.1
+      medium:
+        num_boxes: 2
+        box_size_ratio: 0.15
+      high:
+        num_boxes: 3
+        box_size_ratio: 0.2
+
+# Output configuration
+output:
+  base_dir: "outputs/noisy_videos"
+  format: "mp4"
+  codec: "mp4v"
+  fps: null  # null to keep original fps
+
+# Metadata configuration
+metadata:
+  save_metadata: true
+  metadata_format: "json"
+  metadata_dir: "outputs/noisy_videos/metadata"

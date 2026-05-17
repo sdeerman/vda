@@ -1,0 +1,61 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local analysis / scratch
+analysis/
+no_use/
+junilwon/
+
+# Generated outputs and archived experiment artifacts
+outputs/
+archive_outputs/
+results/
+logs/
+*.log
+
+# Local tool / cache directories
+.agents/
+.codex/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+hf_cache/
+
+# Local checkpoints, datasets, and heavyweight artifacts
+pre-trained/
+ERV/
+Emo_Classifier/
+src/r1-v/checkpoints/
+src/text_emotion_classifier/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Generated metadata
+*.egg-info/
+src/r1-v/src/r1_v.egg-info/
+
+# Local cache folders inside submodules
+humanomni/__pycache__/
+tools/__pycache__/
+data/__pycache__/
+eval/__pycache__/
+utils/__pycache__/
+src/r1-v/src/open_r1/__pycache__/
+src/r1-v/src/open_r1/trainer/__pycache__/
+
+# Local variants
+tools_real/
+data_real/
+eval_score_real.py
+eval_shard_real.py
+eval_shard_real.sh
+utils_main_real.py

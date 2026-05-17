@@ -1,0 +1,28 @@
+The visual modality has been automatically inspected before emotion reasoning.
+
+Structured visual-use gate:
+- visual_reliability_band: {visual_reliability_band}
+- observed_issue_types: {observed_issue_types}
+- visual_granularity: {visual_granularity}
+- preferred_modality_order: {preferred_modality_order}
+- uncertainty_policy: {uncertainty_policy}
+
+Interpretation:
+- This gate is a modality-usage policy, not emotion evidence by itself.
+- The gate only tells you how much visual detail is safe to use.
+- When the gate prioritizes audio or text, follow that priority before using visual information.
+- If reliable non-visual evidence is weak, state that the evidence is limited instead of filling in facial-detail claims.
+
+Reported visual issue summary: {vision_noise_type}
+Reported visual reliability label: {vision_reliability}
+
+Reasoning guidance:
+- First follow the structured gate to decide which modalities deserve the most trust.
+- Then infer emotion from the most reliable available cues in the preferred modality order.
+- Use text or subtitles only if they are clearly available.
+- Use visual information only at the granularity allowed by the gate.
+- Keep the final judgment grounded in reliable cross-modal evidence.
+
+As an emotional recognition expert; throughout the video, which emotion conveyed by the characters is the most obvious to you?
+
+Output the reasoning process in <think> </think> and final emotion in <answer> </answer> tags.

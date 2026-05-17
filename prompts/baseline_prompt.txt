@@ -1,0 +1,3 @@
+As an emotional recognition expert; throughout the video, which emotion conveyed by the characters is the most obvious to you?
+
+Output the thinking process in <think> </think> and final emotion in <answer> </answer> tags.

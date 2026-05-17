@@ -1,0 +1,49 @@
+# Label Mapping Configuration
+
+# Dataset-specific label spaces
+datasets:
+  MER2023:
+    labels: ["angry", "happy", "sad", "neutral", "worried", "surprise"]
+    label_column: "pseu_emotion"
+    case_sensitive: false
+
+  DFEW:
+    labels: ["neutral", "happy", "sad", "surprise", "fear", "disgust", "anger"]
+    label_column: "emotion"
+    case_sensitive: false
+
+  MAFW:
+    labels: ["anger", "disgust", "fear", "happiness", "neutral", "sadness", "surprise", "contempt", "anxiety", "helplessness", "disappointment"]
+    label_column: "emotion"
+    case_sensitive: false
+
+# Common label space (optional)
+# Set enabled: true to use common label space for cross-dataset evaluation
+common_label_space:
+  enabled: false
+  labels: ["neutral", "happy", "sad", "angry", "surprise", "fear", "disgust"]
+
+  # Mapping rules (from dataset:label to common label)
+  mappings:
+    MER2023:
+      worried: fear  # Map worried to fear in common space
+
+    DFEW:
+      anger: angry  # Normalize to angry
+
+    MAFW:
+      anger: angry
+      happiness: happy
+      sadness: sad
+      # Keep contempt, anxiety, helplessness, disappointment as is if enabled
+
+# Label normalization rules
+normalization:
+  lowercase: true
+  strip_whitespace: true
+  replace_underscores: false  # true to replace _ with space
+
+# Special cases
+special_cases:
+  MER2023:
+    worried: "worried"  # Keep as-is, don't map to fear automatically
