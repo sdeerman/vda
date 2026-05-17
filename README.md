@@ -86,10 +86,10 @@ Scripts for evaluating reasoning coherence and core performance metrics.
             ```bash
             bash tools/response_gpt_check.sh
             ```
-        * **Note:** Requires GPT API key setup in the `tools/utils.py` directory.
+        * **Note:** Requires GPT API credentials to be provided through environment variables consumed by `tools/utils.py`.
 
     * **B. EEA / FCR / EPC Metric Check**
-        * **Description:** Calculates key reasoning metrics: **E**xplanation **E**motion **A**ccuracy (EEA), **F**aithgul **C**onsistency **R**ate (FCR), and **E**xplanation-**P**rediction **C**onsistency (EPC).
+        * **Description:** Calculates key reasoning metrics: **E**xplanation **E**motion **A**ccuracy (EEA), **F**aithful **C**onsistency **R**ate (FCR), and **E**xplanation-**P**rediction **C**onsistency (EPC).
         * **Execution:**
             ```bash
             cd tools/compare
